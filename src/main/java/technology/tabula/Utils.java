@@ -91,7 +91,18 @@ public class Utils {
         return true;
     }
 
-    public static String join(String glue, String... s) {
+    /*
+     * NOTE: originally this was a varargs method: join(String glue, String... s).
+     * Varargs parameters are parsed by a different grammar rule than a normal
+     * formal parameter (no plain unannType() child), which is what made the
+     * CodART ANTLR visitor's get_type_from_context() receive a null context and
+     * crash with:
+     *   AttributeError: 'NoneType' object has no attribute 'getText'
+     * Switching to a plain array parameter keeps the same call sites working
+     * (join("-", arr) still compiles) while using a formal parameter shape the
+     * visitor can handle.
+     */
+    public static String join(String glue, String[] s) {
         int k = s.length;
         if (k == 0) {
             return null;
@@ -104,7 +115,12 @@ public class Utils {
         return out.toString();
     }
 
-    public static List transpose(List table) {
+    /*
+     * NOTE: this used to be `public static List transpose(List table)` with the
+     * body referencing an undeclared type variable T (List<List<T>>), which is
+     * not legal Java. Declared <T> properly and typed the parameter/return.
+     */
+    public static <T> List<List<T>> transpose(List<List<T>> table) {
         List<List<T>> ret = new ArrayList<>();
         final int N = table.get(0).size();
         for (int i = 0; i < N; i++) {
