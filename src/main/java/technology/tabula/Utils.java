@@ -44,7 +44,7 @@ public class Utils {
         return bd.floatValue();
     }
 
-    public static Rectangle bounds(Collection<? extends Shape> shapes) {
+    public static Rectangle bounds(Collection<Shape> shapes) {
         if (shapes.isEmpty()) {
             throw new IllegalArgumentException("shapes can't be empty");
         }
@@ -104,7 +104,7 @@ public class Utils {
         return out.toString();
     }
 
-    public static <T> List<List<T>> transpose(List<List<T>> table) {
+    public static List transpose(List table) {
         List<List<T>> ret = new ArrayList<>();
         final int N = table.get(0).size();
         for (int i = 0; i < N; i++) {
@@ -121,7 +121,7 @@ public class Utils {
 	 * Wrap Collections.sort so we can fallback to a non-stable quicksort if we're
 	 * running on JDK7+
 	 */
-	public static <T extends Comparable<? super T>> void sort(List<T> list) {
+	public static void sort(List list) {
 		if (useQuickSort) QuickSort.sort(list);
 		else              Collections.sort(list);
 	}
